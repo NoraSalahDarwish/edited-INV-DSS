@@ -1,0 +1,2 @@
+po_number,supplier_id,sku,order_date,order_qty,expected_receipt_date
+PO1,S1,SK-003,2026-11-15,10,2026-11-25

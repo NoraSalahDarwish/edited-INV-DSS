@@ -1,0 +1,4 @@
+supplier_id,supplier_name,order_cost_egp,lead_time_mean_days,lead_time_sd_days
+S1,Alpha,440,7,2
+S2,Beta,710,14,4
+S3,Gamma,1200,21,6
