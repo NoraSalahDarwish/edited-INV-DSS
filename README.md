@@ -16,7 +16,7 @@
   - Compares plan totals against `max_po_lines_per_year` and `warehouse_cycle_stock_budget_egp`.
   - **Apply management limits to the M2 plan** (sidebar checkbox, on by default) re-optimizes order quantities via a Lagrange shadow order cost and shadow holding rate so that both limits are met, or reports the closest plan if none is found; the adjusted plan then feeds M3–M5 and the back-test.
 - **M3 — Safety Stock & Control Systems** (`engine/safety_stock.py`)
-  - Assigns control policies per SKU: `(s, Q)` for Class B items; `(R, s, S)` for all others: Class A, critical (`Y`), high ordering-cost (`>= 5000` EGP) and Class C items. Class C does not use a plain `(R, S)` system because, with a weekly review, it would raise a PO line almost every week.
+  - Assigns control policies per SKU: `(R, s, S)` with weekly review for Class A items; `(R, S)` for Class B and C items, each with its own review period of about one EOQ time supply. Critical items (`Y`) get the higher fill-rate target.
   - Models protection-interval (`L + R`) demand including lead-time variability using Normal loss (`G(k)`) for regular items, Poisson demand for slow movers (`mean < 1` unit/week; with a variable lead time the interval demand is negative binomial, mean `μ(L+R)` and variance `μ(L+R) + μ²σ_L²`), and critical-item floor rules for zero-demand items.
   - Plots total safety-stock value against the aggregate (value-weighted) fill rate for equal P2 targets, and compares it with a simple rule that gives every item the same weeks of supply.
   - Computes fill-rate (`P2`) targets by ABC class with critical-item override and generates a safety-stock vs. fill-rate trade-off curve.

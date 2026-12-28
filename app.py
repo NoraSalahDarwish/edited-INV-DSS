@@ -230,7 +230,7 @@ with tabs[2]:
 
 # TAB 4: M3 Safety Stock
 with tabs[3]:
-    st.subheader("Safety Stock & Reorder Points — (R, s, S) and (s, Q)")
+    st.subheader("Safety Stock & Reorder Points — (R, s, S) and (R, S)")
     c1, c2, c3 = st.columns(3)
     c1.metric("Total Safety Stock (EGP)", f"EGP {m3_df['ss_egp'].sum():,.0f}")
     c2.metric("Total Safety Stock (units)", f"{m3_df['ss_units'].sum():,.0f}")
